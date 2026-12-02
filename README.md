@@ -62,3 +62,7 @@ The independent consumer under `fixture/` installs the locally packed tarball, c
 ## Boundaries
 
 The gallery has no backend, persistence, external assets, telemetry or real submission. Tabs use automatic activation for local content; do not use that pattern for slow network panels. Native dialogs require modern browser support. The consumer fixture proves local package consumption, not npm publication. The independent Accordion challenge is intentionally unimplemented. Personal learning remains pending.
+
+## Verified release checkpoint
+
+The public repository, tested application SHA, successful workflow and verified live demonstration are recorded in [the release checkpoint](docs/release.md). Application status is **Implemented**; personal learning remains pending.
