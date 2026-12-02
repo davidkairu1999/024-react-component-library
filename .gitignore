@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.qa/
+.DS_Store
+*.local
+.env*
+!.env.example
+/lib/
+*.tgz
+fixture/node_modules/
+fixture/dist/

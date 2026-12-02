@@ -1,0 +1,1 @@
+{"name":"element-consumer-fixture","version":"1.0.0","private":true,"type":"module","scripts":{"build":"tsc --noEmit && vite build"},"dependencies":{"element-react-kit":"file:../element-react-kit-1.0.0.tgz","react":"19.3.1","react-dom":"19.3.1"},"devDependencies":{"typescript":"6.0.3","vite":"8.4.1","@types/react":"19.3.3","@types/react-dom":"19.3.0"}}
