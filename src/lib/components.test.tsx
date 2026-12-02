@@ -157,3 +157,25 @@ describe("Element component contracts", () => {
     expect(screen.getByRole("tab")).toHaveAttribute("aria-selected", "true");
   });
 });
+
+it("internal tabs never submit a containing consumer form", async () => {
+  const submit = vi.fn((event: React.FormEvent) => event.preventDefault());
+  render(
+    <form onSubmit={submit}>
+      <Tabs
+        label="Form tabs"
+        items={[
+          { id: "one", label: "One", content: "One panel" },
+          { id: "two", label: "Two", content: "Two panel" },
+        ]}
+      />
+    </form>,
+  );
+  await userEvent.click(screen.getByRole("tab", { name: "Two" }));
+  await userEvent.keyboard("{Enter}");
+  expect(submit).not.toHaveBeenCalled();
+  expect(screen.getByRole("tab", { name: "Two" })).toHaveAttribute(
+    "type",
+    "button",
+  );
+});

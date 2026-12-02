@@ -10,10 +10,10 @@ The production build emits the gallery plus a separately consumable ESM library,
 
 ## Evidence
 
-- 9 unit/component tests;5 production-browser tests.
-- V 8 statements 69.07%, branches 72.28%, functions 72.97%, lines 68.47%. Native browser focus checks are outside this unit coverage.
+- 12 unit/component tests;5 production-browser tests.
+- V 8 statements 73.73%, branches 78.31%, functions 73.68%, lines 73.40%. Native browser focus checks are outside this unit coverage.
 - 0 axe violations at 375/768/1440px;0 dependency vulnerabilities.
-- Production JavaScript 232.18kB and CSS 8.87kB; library ESM 5.31kB and CSS 3.46kB.
+- Production JavaScript 232.23kB and CSS 8.87kB; library ESM 5.38kB and CSS 3.46kB.
 - Actual screenshots: `docs/screenshots/gallery-375.png`, `gallery-768.png`, `gallery-1440.png`.
 - Required clean install, lint, strict typecheck, unit tests, build, E 2E, audit and isolated consumption all passed.
 
@@ -29,7 +29,7 @@ Typed native primitives minimize API surface; shared tokens avoid duplicated vis
 
 ## Draft résumé evidence
 
-Built a typed React component library and interactive gallery with accessible tab/dialog interactions, dual library/demo builds and isolated package-consumption verification; validated with 9 unit/component tests, 5 browser tests and automated accessibility scans across three viewport sizes.
+Built a typed React component library and interactive gallery with accessible tab/dialog interactions, dual library/demo builds and isolated package-consumption verification; validated with 12 unit/component tests, 5 browser tests and automated accessibility scans across three viewport sizes.
 
 ## Reserved independent challenge
 

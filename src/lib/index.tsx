@@ -213,6 +213,7 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
           <button
             key={item.id}
             id={`${group}-${item.id}-tab`}
+            type="button"
             role="tab"
             aria-selected={active === item.id}
             tabIndex={active === item.id ? 0 : -1}
@@ -290,8 +291,10 @@ export function Dialog({
       ref={dialog}
       className="el-dialog"
       aria-labelledby={titleId}
-      onCancel={onClose}
-      onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
       onKeyDown={(event) => {
         if (event.key !== "Tab") return;
         const controls = Array.from(
@@ -313,7 +316,12 @@ export function Dialog({
     >
       <header>
         <h2 id={titleId}>{title}</h2>
-        <Button variant="quiet" onClick={onClose} aria-label="Close dialog">
+        <Button
+          type="button"
+          variant="quiet"
+          onClick={onClose}
+          aria-label="Close dialog"
+        >
           Close
         </Button>
       </header>

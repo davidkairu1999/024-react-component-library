@@ -9,7 +9,7 @@
 - **Select / Checkbox:** semantic native controls retain browser keyboard behavior. Labels are part of the reusable API.
 - **Badge / Card / Alert:** content slots and typed tone choices. Error alerts use `role=alert`; other alerts use `role=status`. Avoid adding multiple simultaneous announcements in real applications.
 - **Tabs:** stable caller-provided item IDs, generated group prefix, roving tab index and automatic activation. Left/right wrap; Home/End jump. Only the selected panel is visible. Callers must provide unique item IDs.
-- **Dialog:** controlled `open` prop and `onClose` callback wrap `HTMLDialogElement.showModal()`. The browser supplies modal semantics and Escape handling; explicit Tab/Shift+Tab boundary cycling keeps keyboard focus inside the dialog controls. Cleanup closes the dialog and restores the triggering element's focus. A visible close button is always available. The gallery has no nested dialog scenario.
+- **Dialog:** controlled `open` prop and `onClose` callback wrap `HTMLDialogElement.showModal()`. The browser supplies modal semantics and Escape handling; explicit Tab/Shift+Tab boundary cycling keeps keyboard focus inside the dialog controls. Cleanup closes the dialog and restores the triggering element's focus. Only user dismissal requests call `onClose`; programmatic close events from effect cleanup are ignored, including React StrictMode cleanup. Consumer content should call its controlled close callback rather than using a native `method="dialog"` auto-close form. Internal tabs and the Close button use `type="button"` to avoid submitting consumer forms. A visible close button is always available. The gallery has no nested dialog scenario.
 
 ## Data flow
 
